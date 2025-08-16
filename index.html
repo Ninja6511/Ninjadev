@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ninja - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* شريط التنقل */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(15px);
+            padding: 20px 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6ec7;
+            position: relative;
+        }
+
+        .logo::before {
+            content: '⚡';
+            margin-left: 10px;
+            font-size: 28px;
+            color: #ff6ec7;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-item {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 16px;
+            position: relative;
+            opacity: 0.8;
+        }
+
+        .nav-item:hover {
+            opacity: 1;
+            color: #ff6ec7;
+            transform: translateY(-2px);
+        }
+
+        /* القسم الرئيسي */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .profile-container {
+            margin-bottom: 30px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 110, 199, 0.3);
+            transition: all 0.4s ease;
+            object-fit: cover;
+            box-shadow: 0 0 40px rgba(255, 110, 199, 0.2);
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+            border-color: #ff6ec7;
+            box-shadow: 0 0 60px rgba(255, 110, 199, 0.4);
+        }
+
+        .role-badge {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 12px 30px;
+            border-radius: 30px;
+            margin: 30px auto;
+            display: inline-block;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeInUp 1s ease-out 0.3s both;
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .hero-title {
+            font-size: 8rem;
+            font-weight: 900;
+            margin: 40px 0;
+            color: #ff6ec7;
+            animation: fadeInUp 1s ease-out 0.6s both;
+            letter-spacing: -0.02em;
+            position: relative;
+        }
+
+        .description-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 40px auto;
+            animation: fadeIn 1s ease-out 0.9s both;
+            line-height: 1.8;
+            font-size: 18px;
+        }
+
+        .description-text {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .highlight {
+            color: #ff6ec7;
+            font-weight: bold;
+            position: relative;
+            display: inline-block;
+        }
+
+        .cta-section {
+            display: flex;
+            gap: 30px;
+            margin-top: 50px;
+            animation: fadeInUp 1s ease-out 1.2s both;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cta-button {
+            background: linear-gradient(45deg, #ff6ec7, #ff9a9a);
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 35px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(255, 110, 199, 0.3);
+        }
+
+        .secondary-button {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 18px 40px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 35px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .secondary-button:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #ff6ec7;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 110, 199, 0.2);
+        }
+
+        /* خلفية متحركة */
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 110, 199, 0.1);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 100px;
+            height: 100px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 150px;
+            height: 150px;
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+            background: rgba(255, 154, 154, 0.1);
+        }
+
+        .shape:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        .shape:nth-child(4) {
+            width: 120px;
+            height: 120px;
+            top: 30%;
+            right: 30%;
+            animation-delay: 1s;
+            background: rgba(255, 193, 204, 0.1);
+        }
+
+        .about-section {
+            padding: 100px 20px;
+        }
+
+        .about-frame {
+            border: 2px solid #ff6ec7;
+            border-radius: 25px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 850px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            position: relative;
+            box-shadow: 0 0 15px rgba(255,110,199,0.25);
+            text-align: center;
+        }
+
+        .about-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            color: #ff6ec7;
+        }
+
+        /* أنيميشان الوصف (هادئ) */
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 10px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeSlideIn 1.2s ease-out forwards;
+        }
+
+        .about-text:nth-child(1) { animation-delay: 0.3s; }
+        .about-text:nth-child(2) { animation-delay: 0.6s; }
+        .about-text:nth-child(3) { animation-delay: 0.9s; }
+        .about-text:nth-child(4) { animation-delay: 1.2s; }
+        .about-text:nth-child(5) { animation-delay: 1.5s; }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(25px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* الأزرار تحت الإطار */
+        .skills-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .skill-btn {
+            background: linear-gradient(45deg, #ff6ec7, #ff9a9a);
+            color: white;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .skill-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(255,110,199,0.4);
+        }
+
+        /* قسم الخوادم */
+        .servers-section {
+            padding: 100px 20px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .servers-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ff6ec7;
+        }
+
+        .servers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .server-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            animation: slideInUp 1s ease-out;
+        }
+
+        .server-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 110, 199, 0.2);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 110, 199, 0.3);
+        }
+
+        .server-image {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 0 auto 25px auto;
+            transition: transform 0.3s ease;
+            display: block;
+            border: 3px solid rgba(255, 110, 199, 0.3);
+        }
+
+        .server-card:hover .server-image {
+            transform: scale(1.1);
+            border-color: #ff6ec7;
+        }
+
+        .server-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #ff6ec7;
+            position: relative;
+        }
+
+        .server-description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            line-height: 1.8;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 25px;
+        }
+
+        .join-btn {
+            background: linear-gradient(45deg, #ff6ec7, #ff9a9a);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .join-btn:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 110, 199, 0.3);
+        }
+
+        /* الرسوم المتحركة */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            33% {
+                transform: translateY(-40px) rotate(120deg);
+            }
+            66% {
+                transform: translateY(30px) rotate(240deg);
+            }
+        }
+
+        /* تحسين للهواتف */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 4rem;
+            }
+            
+            .about-title {
+                font-size: 3rem;
+            }
+            
+            .section-title {
+                font-size: 2.8rem;
+            }
+            
+            .about-frame {
+                padding: 30px 20px;
+            }
+            
+            .about-text {
+                font-size: 1.1rem;
+            }
+            
+            .skills-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .skill-btn {
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .nav-container {
+                padding: 0 20px;
+            }
+            
+            .nav-links {
+                gap: 20px;
+            }
+            
+            .nav-item {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+            
+            .servers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .description-box {
+                padding: 30px;
+                font-size: 16px;
+            }
+            
+            .cta-section {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .profile-image {
+                width: 150px;
+                height: 150px;
+            }
+
+            .server-image {
+                width: 100px;
+                height: 100px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .about-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .server-image {
+                width: 80px;
+                height: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- الأشكال المتحركة -->
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <!-- شريط التنقل -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Ninja</div>
+            <div class="nav-links">
+                <a href="#home" class="nav-item" onclick="scrollToSection('home')">Home</a>
+                <a href="#about" class="nav-item" onclick="scrollToSection('about')">About</a>
+                <a href="#servers" class="nav-item" onclick="scrollToSection('servers')">My Servers</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- القسم الرئيسي -->
+    <section id="home" class="hero-section">
+        <div class="profile-container">
+            <img src="https://i.ibb.co/gbF7NF5/image.png" alt="Ninja Profile" class="profile-image">
+        </div>
+        
+        <div class="role-badge">
+            Discord Bot & Website Developer
+        </div>
+        
+        <h1 class="hero-title">Ninja</h1>
+        
+        <div class="description-box">
+            <p class="description-text">
+                Hello, I am <span class="highlight">Eyad</span>, nicknamed <span class="highlight">Ninja</span>. My experience in modern programming. I offer professional solutions to help you create your website, bot, and web design at competitive prices. I'm based in <span class="highlight">Egypt</span>.
+            </p>
+        </div>
+
+        <div class="cta-section">
+            <a href="#servers" class="cta-button" onclick="scrollToSection('servers')">
+                <span>🔍</span> EXPLORE MY SERVERS
+            </a>
+        </div>
+    </section>
+
+    <!-- قسم من نحن -->
+    <section id="about" class="about-section">
+        <!-- الإطار المتحرك -->
+        <div class="about-frame">
+            <h2 class="about-title">Developer</h2>
+            
+            <div class="about-text-container">
+                <p class="about-text">
+             Hello, I am <span class="highlight">Eyad</span>, nicknamed <span class="highlight">Ninja</span>. My expertise encompasses <span class="highlight">revolutionary</span>
+                </p>
+                <p class="about-text">
+                    <span class="highlight">web Developer</span> and cutting-edge <span class="highlight">programming</span>. I create digital magic on mobile devices at
+                </p>
+                <p class="about-text">
+                    <span class="highlight">unbeatable prices</span>. Based in <span class="highlight">Egypt</span>.
+                </p>
+                <br>
+                <p class="about-text">
+                    I specialize in crafting Discord <span class="highlight">bots</span> and futuristic
+                </p>
+                <p class="about-text">
+                    <span class="highlight">websites</span> with innovative solutions. My passion drives me to deliver extraordinary work at accessible prices.
+                </p>
+            </div>
+        </div>
+
+        <!-- الأزرار تحت الإطار -->
+        <div class="skills-buttons">
+            <button class="skill-btn"><span class="btn-text">Discord Bots</span></button>
+            <button class="skill-btn"><span class="btn-text">Web Design</span></button>
+            <button class="skill-btn"><span class="btn-text">Mobile Development</span></button>
+        </div>
+    </section>
+
+    <!-- قسم الخوادم -->
+    <section id="servers" class="servers-section">
+        <div class="servers-container">
+            <h2 class="section-title">My Servers</h2>
+            <div class="servers-grid">
+                <div class="server-card">
+                    <img src="https://cdn.discordapp.com/icons/1159228123527774289/a_35ef6059e6309812fd6deb6b6dacfa21.gif" alt="Rocket Store Server" class="server-image">
+                    <h3 class="server-name">𝐑𝐨𝐜𝐤𝐞𝐭 𝐒𝐭𝐨𝐫𝐞</h3>
+                    <p class="server-description">It's one of the most popular stores in the Arab world and the most reliable Rocket Store, offering everything you're looking for, from Nitro, accounts, Boosts, bots, and websites.</p>
+                    <a href="https://discord.gg/rocketstore" class="join-btn" target="_blank">
+                        <span>🚀</span> Join Server
+                    </a>
+                </div>
+                
+                <div class="server-card">
+                    <img src="https://cdn.discordapp.com/icons/1041891692678221834/a18b185632b6fbd787c0ace06e013d23.webp?size=1024" alt="Creative Server" class="server-image">
+                    <h3 class="server-name">𝐈𝐧𝐟𝐢𝐧𝐢𝐭𝐲 𝐒𝐭𝐨𝐫𝐞 </h3>
+                    <p class="server-description">It's one of the most popular stories in the Arab world and the most reliable Infinity Store, offering everything you're looking for, from Nitro, accounts, posts, bots, and websites.</p>
+                    <a href="https://discord.gg/creativehub" class="join-btn" target="_blank">
+                        <span>🎨</span> Join Server
+                    </a>
+                </div>
+            
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // دالة للتنقل السلس بين الأقسام
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // تأثيرات عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            // تأثير التحرك عند التمرير
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // مراقبة جميع البطاقات
+            document.querySelectorAll('.server-card').forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                card.style.transition = `all 0.6s ease ${index * 0.1}s`;
+                observer.observe(card);
+            });
+
+            // تأثير الماوس ثلاثي الأبعاد للبطاقات
+            document.querySelectorAll('.server-card').forEach(card => {
+                card.addEventListener('mousemove', function(e) {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    
+                    const rotateX = (y - centerY) / 15;
+                    const rotateY = (centerX - x) / 15;
+                    
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-15px) scale(1.02)`;
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px) scale(1)';
+                });
+            });
+
+            // جسيمات متحركة إضافية
+            createFloatingParticles();
+        });
+
+        // إنشاء جسيمات متحركة
+        function createFloatingParticles() {
+            const heroSection = document.querySelector('.hero-section');
+            
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.style.position = 'absolute';
+                particle.style.width = Math.random() * 6 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.background = `rgba(255, 110, 199, ${Math.random() * 0.5 + 0.2})`;
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animation = `float ${Math.random() * 4 + 6}s ease-in-out infinite`;
+                particle.style.animationDelay = Math.random() * 3 + 's';
+                particle.style.zIndex = '-1';
+                particle.style.filter = 'blur(1px)';
+                
+                heroSection.appendChild(particle);
+            }
+        }
+
+        // تأثير التمرير للشريط العلوي
+        let lastScrollY = window.scrollY;
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > lastScrollY && window.scrollY > 100) {
+                navbar.style.transform = 'translateY(-100%)';
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            lastScrollY = window.scrollY;
+        });
+
+        // تأثير تتبع الماوس للخلفية
+        document.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.shape');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 0.5;
+                const xPos = x * speed * 10;
+                const yPos = y * speed * 10;
+                
+                shape.style.transform += ` translate(${xPos}px, ${yPos}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
